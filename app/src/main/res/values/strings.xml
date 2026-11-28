@@ -76,6 +76,8 @@
     <string name="sign_out_everywhere">Cerrar sesión en todos los dispositivos</string>
     <string name="sign_out_everywhere_help">Cierra la sesión aquí y en cualquier otro navegador, móvil o equipo. Úsalo si pierdes un dispositivo o crees que alguien ha entrado en tu cuenta.</string>
     <string name="sign_out_everywhere_confirm">¿Cerrar la sesión en todos los dispositivos, también en este?</string>
+    <string name="sign_out_everywhere_demo">La cuenta de demostración es compartida por todos los que prueban la aplicación, así que no se puede cerrar su sesión en todos los dispositivos.</string>
+    <string name="error_demo_sessions">La cuenta demo es compartida: no se pueden cerrar sus sesiones.</string>
     <string name="password_title">Contraseña</string>
     <string name="password_description">Al cambiarla se cerrará la sesión en tus demás dispositivos.</string>
     <string name="password_change">Cambiar contraseña</string>

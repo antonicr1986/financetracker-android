@@ -92,6 +92,12 @@ class MfaActivity : BaseActivity() {
         binding.changePasswordButton.visibility = if (hasPassword) View.VISIBLE else View.GONE
         binding.devicesGroup.visibility = if (newMode == Mode.IDLE && enabled) View.VISIBLE else View.GONE
         binding.sessionsGroup.visibility = if (newMode == Mode.IDLE) View.VISIBLE else View.GONE
+        // La demo es compartida: cerrar sus sesiones echaria a todos los que la
+        // estan probando, y la API lo rechaza. Se explica en lugar del boton.
+        val demo = session.isDemo
+        binding.sessionsHelpText.visibility = if (demo) View.GONE else View.VISIBLE
+        binding.signOutEverywhereButton.visibility = if (demo) View.GONE else View.VISIBLE
+        binding.sessionsDemoText.visibility = if (demo) View.VISIBLE else View.GONE
         binding.passwordGroup.visibility = if (newMode == Mode.IDLE) View.VISIBLE else View.GONE
 
         binding.setupGroup.visibility = if (newMode == Mode.CONFIRM) View.VISIBLE else View.GONE
@@ -306,6 +312,7 @@ class MfaActivity : BaseActivity() {
         when (error.apiErrorCode()) {
             "invalid_mfa_code" -> binding.codeLayout.error = getString(R.string.error_mfa_invalid_code)
             "mfa_not_available" -> showError(getString(R.string.error_mfa_not_available))
+            "demo_account" -> showError(getString(R.string.error_demo_sessions))
             "mfa_already_enabled" -> {
                 // La sesion se guardo antes de activarlo (en otro dispositivo).
                 session.mfaEnabled = true

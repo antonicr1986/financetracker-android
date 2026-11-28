@@ -284,10 +284,20 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/sessionsHelpText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/sign_out_everywhere_help"
                     android:textAppearance="?attr/textAppearanceBodySmall" />
+
+                <!-- Cuenta demo: en lugar del boton. -->
+                <TextView
+                    android:id="@+id/sessionsDemoText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sign_out_everywhere_demo"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:visibility="gone" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/signOutEverywhereButton"

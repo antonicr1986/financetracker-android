@@ -43,16 +43,27 @@ class SessionStore(context: Context) {
     val hasSession: Boolean
         get() = token != null
 
+    /**
+     * La cuenta de demostracion es compartida: la API no deja cerrar sus
+     * sesiones (403 demo_account), asi que la pantalla de Seguridad no lo ofrece.
+     */
+    val isDemo: Boolean
+        get() = email.equals(DEMO_EMAIL, ignoreCase = true)
+
     fun clear() {
         prefs.edit().clear().apply()
         DashboardCache.clear()
     }
 
-    private companion object {
-        const val FILE_NAME = "financetracker.session"
-        const val KEY_TOKEN = "token"
-        const val KEY_EMAIL = "email"
-        const val KEY_MFA_ENABLED = "mfa_enabled"
-        const val KEY_HAS_PASSWORD = "has_password"
+    companion object {
+        // Publico a proposito: es la cuenta con la que cualquiera puede ver la
+        // aplicacion sin registrarse, la misma que ofrece la version web.
+        const val DEMO_EMAIL = "demo@financetracker.app"
+
+        private const val FILE_NAME = "financetracker.session"
+        private const val KEY_TOKEN = "token"
+        private const val KEY_EMAIL = "email"
+        private const val KEY_MFA_ENABLED = "mfa_enabled"
+        private const val KEY_HAS_PASSWORD = "has_password"
     }
 }

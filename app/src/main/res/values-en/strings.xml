@@ -74,6 +74,8 @@
     <string name="sign_out_everywhere">Sign out of all devices</string>
     <string name="sign_out_everywhere_help">Signs you out here and on any other browser, phone or computer. Use it if you lose a device or think someone has accessed your account.</string>
     <string name="sign_out_everywhere_confirm">Sign out of every device, including this one?</string>
+    <string name="sign_out_everywhere_demo">The demo account is shared by everyone trying the app, so it can\'t be signed out of all devices.</string>
+    <string name="error_demo_sessions">The demo account is shared: its sessions can\'t be closed.</string>
     <string name="password_title">Password</string>
     <string name="password_description">Changing it will sign you out of your other devices.</string>
     <string name="password_change">Change password</string>

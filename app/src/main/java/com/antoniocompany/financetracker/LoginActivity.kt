@@ -323,7 +323,7 @@ class LoginActivity : BaseActivity() {
     private companion object {
         // Publicas a proposito: es la cuenta con la que cualquiera puede ver la
         // aplicacion sin registrarse, la misma que ofrece la version web.
-        const val DEMO_EMAIL = "demo@financetracker.app"
+        const val DEMO_EMAIL = SessionStore.DEMO_EMAIL
         const val DEMO_PASSWORD = "Demo1234!" // gitleaks:allow
 
         const val WAKING_NOTICE_DELAY_MS = 4_000L
