@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.0"
+agp = "9.5.3"
 # Kotlin explicito: el Kotlin incluido en AGP 9 (2.2.x) no lee librerias
 # compiladas con Kotlin 2.4 (p. ej. googleid 1.2.1).
 kotlin = "2.4.21"
@@ -16,10 +16,10 @@ retrofit = "3.0.0"
 # la 5.x es una version mayor. Se sube cuando Retrofit la adopte.
 okhttp = "4.12.1"
 swiperefreshlayout = "1.2.0"
-robolectric = "4.17"
+robolectric = "4.18.1"
 androidxTestCore = "1.7.0"
 credentials = "1.6.0"
-googleid = "1.1.1"
+googleid = "1.2.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
