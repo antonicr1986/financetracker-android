@@ -1,5 +1,8 @@
 [versions]
 agp = "9.5.0"
+# Kotlin explicito: el Kotlin incluido en AGP 9 (2.2.x) no lee librerias
+# compiladas con Kotlin 2.4 (p. ej. googleid 1.2.1).
+kotlin = "2.4.21"
 coreKtx = "1.19.1"
 junit = "4.13.2"
 junitVersion = "1.3.0"
@@ -40,4 +43,5 @@ okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver",
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 
