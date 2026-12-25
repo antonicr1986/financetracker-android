@@ -1,0 +1,76 @@
+name: CodeQL Kotlin watch
+
+# Kotlin esta fijado en 2.4.21 porque CodeQL aun no analiza la 2.5. Este
+# workflow lo comprueba una vez al mes y abre un issue (que llega por email)
+# cuando ya se pueda subir. El issue trae los comandos, que borran tambien
+# este fichero.
+
+on:
+  schedule:
+    - cron: '17 9 1 * *'
+  workflow_dispatch:
+
+# Permisos minimos por defecto para el GITHUB_TOKEN: solo lectura del
+# codigo. Un job que necesite mas lo declara el mismo, solo para el.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write   # abrir el issue de aviso
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      TITLE: CodeQL ya soporta Kotlin 2.5
+    steps:
+      - name: Comprobar si CodeQL soporta Kotlin 2.5
+        run: |
+          raw=https://raw.githubusercontent.com/github
+          get() { curl -sSL --fail --retry 5 --retry-delay 3 --retry-all-errors "$1"; }
+
+          # Version de CodeQL publicada, y la lista de Kotlin que trae esa version
+          # (no la de la rama main de CodeQL, que va por delante).
+          cli=$(get "$raw/codeql-action/main/src/defaults.json" | jq -er .cliVersion)
+          list=$(get "$raw/codeql/codeql-cli/v$cli/java/kotlin-extractor/versions.bzl")
+          newest=$(grep -oP '^\s*"\K\d+\.\d+\.\d+' <<< "$list" | sort -V | tail -1) || true
+
+          # Si cambia el formato del fichero, mejor un rojo que callar para siempre.
+          if [ -z "$newest" ]; then
+            echo "::error::No se ha podido leer la lista de versiones de Kotlin"
+            exit 1
+          fi
+          echo "CodeQL $cli, Kotlin mas reciente: $newest" | tee -a "$GITHUB_STEP_SUMMARY"
+
+          if [ "$(printf '%s\n' 2.5.0 "$newest" | sort -V | head -1)" != 2.5.0 ]; then
+            echo "Aun no soporta Kotlin 2.5."
+            exit 0
+          fi
+
+          # Un solo aviso, aunque el issue ya este cerrado.
+          existing=$(gh issue list --state all --limit 1000 --json title \
+            --jq '[.[] | select(.title == env.TITLE)] | length')
+          if [ "$existing" -gt 0 ]; then
+            echo "El issue de aviso ya existe."
+            exit 0
+          fi
+
+          cat > body.md <<BODY
+          CodeQL $cli ya admite Kotlin $newest. Estos comandos suben Kotlin a 2.5.0, quitan el bloqueo de Dependabot y borran este aviso:
+
+          \`\`\`
+          cd C:/Proyectos/financetracker-android
+          git switch main
+          git pull --ff-only
+          git revert --no-commit 2a9d7d0
+          git rm .github/workflows/codeql-kotlin-watch.yml
+          git commit -m "chore(build): bump Kotlin to 2.5.0 now that CodeQL supports it"
+          git push
+          \`\`\`
+
+          Despues, comprobar que **Analyze (java-kotlin)** sale en verde y cerrar este issue.
+          BODY
+          gh issue create --title "$TITLE" --assignee "$OWNER" --body-file body.md
