@@ -19,6 +19,10 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # CodeQL aun no analiza Kotlin 2.5 (admite < 2.4.30). Quitar esta entrada
+      # cuando lo soporte: https://github.com/github/codeql/issues/23167
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">=2.4.30"]
 
   # Versiones de las acciones usadas en los workflows
   - package-ecosystem: "github-actions"
